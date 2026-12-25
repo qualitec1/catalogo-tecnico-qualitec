@@ -177,6 +177,11 @@ SMTP_SECURE=true
 SMTP_USER="vendas@qualitecinstrumentos.com.br"
 SMTP_PASS="xxxxxxxxxxxxxxxx"
 RECIPIENT_EMAILS="vendas@qualitecinstrumentos.com.br, engenharia@qualitecinstrumentos.com.br"
+
+# ==============================================================================
+# VISUALIZAÇÃO 3D (opcional; o padrão está em nuxt.config.ts)
+# ==============================================================================
+MODELOS_3D_URL="https://qualitec-3d.pages.dev"
 ```
 
 ---
@@ -297,6 +302,15 @@ Página corporativa com narrativa completa sobre a Qualitec:
 - Modal invocado a partir dos cards de produto ou links do site.
 - Preenche automaticamente o campo `product_name` quando acionado a partir de um equipamento específico.
 - Captura os dados de contato do cliente e encaminha com prioridade para a equipe de engenharia comercial.
+
+### 3.7 Visualização 3D dos Produtos
+
+- O botão "Visualizar em 3D" aparece sobre a foto só nos produtos que têm modelo publicado e abre a página 3D no idioma do catálogo.
+- O motor, os modelos e os documentos ficam em um pacote independente, em outro endereço (`MODELOS_3D_URL`). Nada dele é baixado enquanto a pessoa navega pelo catálogo.
+- `GET /api/public/modelos-3d` lê o `modelos.json` do pacote. Um modelo novo aparece no catálogo sem publicar o catálogo de novo. Se o pacote não responder em 4 segundos, a lista sai vazia e o catálogo funciona igual, sem os botões.
+- `useModelos3d.ts` liga cada modelo ao cartão por código, diâmetro e classe de pressão. Em caso de dúvida, o cartão fica sem botão.
+- `useRetorno3d.ts` guarda busca, filtros, página, idioma e posição antes de sair e devolve tudo na volta.
+- O texto do botão é editável no painel, em Traduções (`catalog.view_3d`); as cores acompanham o botão da ficha.
 
 ---
 

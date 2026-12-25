@@ -72,7 +72,7 @@ export function translateCategoryName(catName: string, lang: string): string {
 export type TranslationKey =
   | 'nav.home' | 'nav.about' | 'nav.catalog' | 'nav.contact'
   | 'seg.criogenia' | 'seg.oleo_gas' | 'seg.gases_tecnicos' | 'seg.energia' | 'seg.acucar_alcool' | 'seg.alimenticia'
-  | 'catalog.search_placeholder' | 'catalog.view_docs' | 'catalog.no_docs' | 'catalog.model' | 'catalog.no_products' | 'catalog.all_categories'
+  | 'catalog.search_placeholder' | 'catalog.view_docs' | 'catalog.view_3d' | 'catalog.no_docs' | 'catalog.model' | 'catalog.no_products' | 'catalog.all_categories'
   | 'footer.rights' | 'footer.contact_btn' | 'footer.exclusive_rep' | 'footer.view_catalog'
   | 'home.hero_text' | 'home.hero_cta'
   | 'home.search_title' | 'home.search_subtitle' | 'home.search_quick_title'
@@ -103,6 +103,7 @@ export const defaultTranslations: Record<LanguageCode, TranslationsMap> = {
     'seg.alimenticia': 'Alimentícia',
     'catalog.search_placeholder': 'BUSCAR EQUIPAMENTO...',
     'catalog.view_docs': 'Ficha de Especificação',
+    'catalog.view_3d': 'Visualizar em 3D',
     'catalog.no_docs': 'Nenhuma documentação disponível',
     'catalog.model': 'Modelo',
     'catalog.no_products': 'Nenhum equipamento encontrado',
@@ -179,6 +180,7 @@ export const defaultTranslations: Record<LanguageCode, TranslationsMap> = {
     'seg.alimenticia': 'Food Industry',
     'catalog.search_placeholder': 'SEARCH EQUIPMENT...',
     'catalog.view_docs': 'Specification Sheet',
+    'catalog.view_3d': 'View in 3D',
     'catalog.no_docs': 'No documentation available',
     'catalog.model': 'Model',
     'catalog.no_products': 'No equipment found',
@@ -255,6 +257,7 @@ export const defaultTranslations: Record<LanguageCode, TranslationsMap> = {
     'seg.alimenticia': 'Alimentaria',
     'catalog.search_placeholder': 'BUSCAR EQUIPO...',
     'catalog.view_docs': 'Ficha Técnica',
+    'catalog.view_3d': 'Ver en 3D',
     'catalog.no_docs': 'Sin documentación disponible',
     'catalog.model': 'Modelo',
     'catalog.no_products': 'No se encontraron equipos',
@@ -328,6 +331,7 @@ export const translations = {
     contact: defaultTranslations.pt['nav.contact'],
     searchPlaceholder: defaultTranslations.pt['catalog.search_placeholder'],
     viewDocs: defaultTranslations.pt['catalog.view_docs'],
+    view3d: defaultTranslations.pt['catalog.view_3d'],
     noDocs: defaultTranslations.pt['catalog.no_docs'],
     model: defaultTranslations.pt['catalog.model'],
     noProducts: defaultTranslations.pt['catalog.no_products'],
@@ -339,6 +343,7 @@ export const translations = {
     contact: defaultTranslations.en['nav.contact'],
     searchPlaceholder: defaultTranslations.en['catalog.search_placeholder'],
     viewDocs: defaultTranslations.en['catalog.view_docs'],
+    view3d: defaultTranslations.en['catalog.view_3d'],
     noDocs: defaultTranslations.en['catalog.no_docs'],
     model: defaultTranslations.en['catalog.model'],
     noProducts: defaultTranslations.en['catalog.no_products'],
@@ -350,6 +355,7 @@ export const translations = {
     contact: defaultTranslations.es['nav.contact'],
     searchPlaceholder: defaultTranslations.es['catalog.search_placeholder'],
     viewDocs: defaultTranslations.es['catalog.view_docs'],
+    view3d: defaultTranslations.es['catalog.view_3d'],
     noDocs: defaultTranslations.es['catalog.no_docs'],
     model: defaultTranslations.es['catalog.model'],
     noProducts: defaultTranslations.es['catalog.no_products'],
@@ -436,6 +442,7 @@ export default function useTranslations() {
       contact: m['nav.contact'] || translations[lang]?.contact,
       searchPlaceholder: m['catalog.search_placeholder'] || translations[lang]?.searchPlaceholder,
       viewDocs: m['catalog.view_docs'] || translations[lang]?.viewDocs,
+      view3d: m['catalog.view_3d'] || translations[lang]?.view3d,
       noDocs: m['catalog.no_docs'] || translations[lang]?.noDocs,
       model: m['catalog.model'] || translations[lang]?.model,
       noProducts: m['catalog.no_products'] || translations[lang]?.noProducts,

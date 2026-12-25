@@ -11,7 +11,7 @@
     </div>
 
     <!-- Imagem do Produto -->
-    <div class="bg-white flex items-center justify-center p-3.5 min-h-[230px]">
+    <div class="relative bg-white flex items-center justify-center p-3.5 min-h-[230px]">
       <img 
         :alt="product.title" 
         class="w-full h-full object-contain max-h-[200px] cursor-pointer hover:opacity-90 transition-opacity" 
@@ -19,6 +19,7 @@
         @error="handleImageError"
         @click="$emit('openImage', product)"
       >
+      <Botao3D :product="product" @abrir="$emit('abrir3d', $event)" />
     </div>
 
     <!-- Cabeçalho Colorido com Modelo e Título -->
@@ -124,6 +125,7 @@ const props = withDefaults(defineProps<{
 defineEmits<{
   (e: 'toggleSelect', id: number): void;
   (e: 'openImage', product: Product): void;
+  (e: 'abrir3d', id: number): void;
 }>()
 
 const { getCategoryColor } = useCategoryColors()

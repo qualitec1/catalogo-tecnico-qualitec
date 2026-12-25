@@ -207,6 +207,7 @@ const sections: SectionDef[] = [
       { key: 'catalog.search_placeholder', label: 'Placeholder de busca',        hint: 'Texto exibido no campo de pesquisa de equipamentos' },
       { key: 'catalog.all_categories',     label: 'Botão "Todas" categorias',    hint: 'Label do botão que exibe todos os produtos' },
       { key: 'catalog.view_docs',          label: 'Botão "Ver Documentação"',    hint: 'Botão no card do produto para abrir PDF/datasheet' },
+      { key: 'catalog.view_3d',            label: 'Botão "Visualizar em 3D"',   hint: 'Botão sobre a foto dos produtos que têm modelo 3D' },
       { key: 'catalog.no_docs',            label: 'Sem documentação disponível', hint: 'Texto quando o produto não tem datasheet' },
       { key: 'catalog.model',              label: 'Rótulo "Modelo"',             hint: 'Label do campo de modelo no card' },
       { key: 'catalog.no_products',        label: 'Nenhum produto encontrado',   hint: 'Mensagem quando a busca não retorna resultados' },
