@@ -3,7 +3,8 @@
     v-if="modelo"
     data-botao-3d
     :href="`${modelo.paginas[currentLang] ?? modelo.paginas.pt}#catalogo`"
-    :aria-label="`${t.view3d}: ${product.nameCode}, ${product.title}`"
+    :aria-label="`${t.view3d}: ${product.nameCode}, ${product.title}, ${variante}`"
+    :title="`${t.view3d}: ${product.nameCode}, ${variante}`"
     class="botao-3d"
     :style="estilo"
     @click="$emit('abrir', product.id)"
@@ -26,6 +27,8 @@ const { t, currentLang } = useTranslations()
 const { siteSettings: ss } = useSiteSettings()
 const { modeloDe } = useModelos3d()
 const modelo = computed(() => modeloDe(props.product))
+/** O cartão pode reunir vários diâmetros: o botão diz qual deles está modelado. */
+const variante = computed(() => [modelo.value?.diametro, modelo.value?.classe].filter(Boolean).join(' '))
 
 /** Mesmas cores e letras do botão da ficha, que o painel administrativo controla. */
 const estilo = computed(() => ({

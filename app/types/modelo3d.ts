@@ -4,6 +4,7 @@ import type { LanguageCode } from '~/composables/useTranslations'
 export interface Modelo3d {
   codigo: string
   diametro: string
+  /** Classe PN, ou texto vazio quando a ficha do fabricante não traz classe. */
   classe: string
   slug: string
   paginas: Record<LanguageCode, string>

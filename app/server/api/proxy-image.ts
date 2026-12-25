@@ -5,6 +5,7 @@ const ALLOWED_DOMAINS = [
   'pub-25a6482a064a4590a456d3dd2a76114b.r2.dev', // Cloudflare R2
   'r2.dev',
   'qualitec.ind.br', // Qualitec Drive e servidor de mídia
+  'products.herose.com', // Fotos oficiais da HEROSE
   'supabase.co',
   'cloudflarestorage.com',
   'static.wixstatic.com', // Wix (se usado)

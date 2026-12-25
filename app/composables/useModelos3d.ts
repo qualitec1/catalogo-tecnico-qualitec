@@ -8,10 +8,11 @@ const valores = (p: Ficha) => (p.specs ?? []).map((s) => String(s?.value ?? ''))
 const diametros = (p: Ficha) => valores(p).flatMap((v) => v.match(/(?:\d+\.)?\d+(?:\/\d+)?"/g) ?? [])
 const classes = (p: Ficha) => valores(p).flatMap((v) => v.match(/\bPN\s?\d+/gi) ?? []).map((c) => limpo(c).replace(/\s/g, ''))
 
-/** O modelo só vale se código, diâmetro e classe de pressão baterem. Em dúvida, devolve null e o cartão fica sem botão. */
+/** O modelo só vale se código, diâmetro e classe de pressão baterem. Modelo sem classe PN na ficha do fabricante só serve a cartão também sem PN. Em dúvida, devolve null e o cartão fica sem botão. */
+const mesmaClasse = (p: Ficha, classe: string) => (classe ? classes(p).includes(limpo(classe)) : !classes(p).length)
 export function modeloDoProduto(produto: Ficha, modelos: Modelo3d[]): Modelo3d | null {
   const achados = modelos.filter((m) =>
-    limpo(m.codigo) === limpo(produto.nameCode) && diametros(produto).includes(m.diametro) && classes(produto).includes(limpo(m.classe)))
+    limpo(m.codigo) === limpo(produto.nameCode) && diametros(produto).includes(m.diametro) && mesmaClasse(produto, m.classe))
   return achados.length === 1 ? achados[0]! : null
 }
 

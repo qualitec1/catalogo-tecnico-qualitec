@@ -31,6 +31,7 @@ export const categoryDict: Record<string, { en: string; es: string }> = {
   '3-WAY VALVES': { en: 'DIVERTER VALVES', es: 'VÁLVULAS 3 VÍAS' },
   'VÁLVULAS GLOBO': { en: 'GLOBE VALVES', es: 'VÁLVULAS GLOBO' },
   'GLOBE VALVES': { en: 'GLOBE VALVES', es: 'VÁLVULAS GLOBO' },
+  'VÁLVULAS DE RETENÇÃO': { en: 'CHECK VALVES', es: 'VÁLVULAS DE RETENCIÓN' },
   'VÁLVULAS DE SEGURANÇA': { en: 'SAFETY VALVES', es: 'VÁLVULAS DE SEGURIDAD' },
   'SAFETY VALVES': { en: 'SAFETY VALVES', es: 'VÁLVULAS DE SEGURIDAD' },
   'VÁLVULAS CRIOGÊNICAS': { en: 'CRYOGENIC VALVES', es: 'VÁLVULAS CRIOGÉNICAS' },

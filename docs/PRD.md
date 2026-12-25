@@ -308,7 +308,7 @@ Página corporativa com narrativa completa sobre a Qualitec:
 - O botão "Visualizar em 3D" aparece sobre a foto só nos produtos que têm modelo publicado e abre a página 3D no idioma do catálogo.
 - O motor, os modelos e os documentos ficam em um pacote independente, em outro endereço (`MODELOS_3D_URL`). Nada dele é baixado enquanto a pessoa navega pelo catálogo.
 - `GET /api/public/modelos-3d` lê o `modelos.json` do pacote. Um modelo novo aparece no catálogo sem publicar o catálogo de novo. Se o pacote não responder em 4 segundos, a lista sai vazia e o catálogo funciona igual, sem os botões.
-- `useModelos3d.ts` liga cada modelo ao cartão por código, diâmetro e classe de pressão. Em caso de dúvida, o cartão fica sem botão.
+- `useModelos3d.ts` liga cada modelo ao cartão por código, diâmetro e classe de pressão. Em caso de dúvida, o cartão fica sem botão. Modelo sem classe PN na ficha do fabricante só se liga a cartão que também não traz PN. Quando o cartão reúne vários diâmetros, a dica do botão diz qual variante está modelada.
 - `useRetorno3d.ts` guarda busca, filtros, página, idioma e posição antes de sair e devolve tudo na volta.
 - O texto do botão é editável no painel, em Traduções (`catalog.view_3d`); as cores acompanham o botão da ficha.
 

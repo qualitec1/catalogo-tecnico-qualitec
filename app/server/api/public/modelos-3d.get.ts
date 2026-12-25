@@ -14,7 +14,7 @@ export function lerModelos(dados: any, base: string): Modelo3d[] {
   return dados.modelos.slice(0, 2000).flatMap((m: any): Modelo3d[] => {
     const paginas = IDIOMAS.map((i) => texto(m?.paginas?.[i]))
     const [codigo, diametro, classe, slug] = [m?.codigo, m?.diametro, m?.classe, m?.slug].map(texto)
-    if (m?.publicar !== true || !codigo || !diametro || !classe || !slug) return []
+    if (m?.publicar !== true || !codigo || !diametro || typeof m?.classe !== 'string' || !slug) return []
     if (paginas.some((p) => !/^\/[a-z0-9-]+(\/[a-z0-9-]+)*\/$/i.test(p))) return []
     return [{ codigo, diametro, classe, slug, paginas: { pt: base + paginas[0], en: base + paginas[1], es: base + paginas[2] } }]
   })
