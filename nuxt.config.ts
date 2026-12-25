@@ -26,6 +26,9 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    // Endereço do pacote 3D, publicado à parte. Vazio desliga os botões "Visualizar em 3D".
+    // As prévias da Vercel usam o pacote de teste; o site publicado usa o de produção.
+    modelos3dUrl: process.env.MODELOS_3D_URL ?? `https://${process.env.VERCEL_ENV === 'preview' ? 'teste.' : ''}qualitec-3d.pages.dev`,
     r2: {
       accountId: process.env.R2_ACCOUNT_ID,
       accessKeyId: process.env.R2_ACCESS_KEY_ID,

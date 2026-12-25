@@ -148,10 +148,11 @@
           rowGap: `${siteSettings.catalog_grid_gap_y ?? 20}px` 
         }"
       >
-        <div v-for="product in paginatedProducts" :key="product.id">
+        <div v-for="product in paginatedProducts" :key="product.id" :data-produto="product.id">
           <ProductCard 
             :product="product" 
             @openImage="openImageModal"
+            @abrir3d="retorno3d.guardar"
           />
         </div>
       </div>
@@ -270,6 +271,8 @@ import useCategoryColors from '../composables/useCategoryColors'
 import usePdfSettings from '../composables/usePdfSettings'
 import useSiteSettings from '../composables/useSiteSettings'
 import useTranslations, { useTranslationsAdmin } from '../composables/useTranslations'
+import useModelos3d from '../composables/useModelos3d'
+import useRetorno3d from '../composables/useRetorno3d'
 
 const supabase = useSupabaseClient()
 const { getCategoryColor } = useCategoryColors()
@@ -343,6 +346,10 @@ const {
 
 const isSearchOpen = ref(false)
 const searchInputRef = ref<HTMLInputElement | null>(null)
+
+// Visualização 3D: lista de modelos do pacote externo e retorno à mesma posição do catálogo
+const { carregarModelos } = useModelos3d()
+const retorno3d = useRetorno3d({ searchQuery, selectedCategory, selectedFamily, selectedSubcategory, selectedSegment, activePage, isSearchOpen, currentLang })
 
 const toggleSearch = () => {
   isSearchOpen.value = !isSearchOpen.value
@@ -498,7 +505,11 @@ onMounted(async () => {
     fetchTranslationsFromDB(),
   ])
   applyRouteQuery()
+  await retorno3d.restaurar()
 })
+
+// Pedida à parte: se o serviço 3D demorar ou cair, o catálogo abre do mesmo jeito
+onMounted(carregarModelos)
 </script>
 
 <style scoped>
