@@ -36,6 +36,11 @@ recovery_catalog/
 # Confidential ERP extracts (White Martins pending orders) and generated load SQL
 docs/wm_pending_data*.json
 docs/wm_pending_data_load.sql
+docs/wm_produtos_deficit*.json
+docs/wm_deficit_snapshot_load.sql
+docs/itens_genericos_white_martins.json
+public/data/wm_*
+app/public/data/wm_*
 
 # Local backup and scratch files
 database_backup_original.json

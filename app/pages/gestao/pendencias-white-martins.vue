@@ -244,19 +244,9 @@ async function loadDeficit(): Promise<void> {
     const data = await $fetch<WmProductsDeficitPayload>('/api/admin/produtos-deficit-white-martins')
     if (data && data.produtos && data.produtos.length > 0) {
       deficitPayload.value = data
-      return
     }
   } catch (e) {
-    console.warn('Tentando fallback público para balanço de produtos...')
-  }
-
-  try {
-    const fallback = await $fetch<WmProductsDeficitPayload>('/data/wm_produtos_deficit.json')
-    if (fallback && fallback.produtos && fallback.produtos.length > 0) {
-      deficitPayload.value = fallback
-    }
-  } catch (e) {
-    console.warn('Falha ao carregar balanço de produtos via fallback:', e)
+    console.warn('Falha ao carregar o balanço de produtos:', e)
   }
 }
 

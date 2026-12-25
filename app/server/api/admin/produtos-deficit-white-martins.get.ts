@@ -37,13 +37,9 @@ export default defineEventHandler(async (event): Promise<WmProductsDeficitPayloa
       }
     }
 
+    // Só para uso neste computador. Estes dados nunca ficam em pastas públicas nem no repositório.
     const candidatePaths = [
-      path.resolve(process.cwd(), 'app/public/data/wm_produtos_deficit.json'),
-      path.resolve(process.cwd(), 'public/data/wm_produtos_deficit.json'),
       path.resolve(process.cwd(), 'docs/wm_produtos_deficit.json'),
-      path.resolve(process.cwd(), 'wm_produtos_deficit.json'),
-      path.resolve(process.cwd(), '../app/public/data/wm_produtos_deficit.json'),
-      path.resolve(process.cwd(), '../public/data/wm_produtos_deficit.json'),
       path.resolve(process.cwd(), '../docs/wm_produtos_deficit.json')
     ]
 
